@@ -1,4 +1,4 @@
-name: pull-request-check
+name: PR_Check
 # On tells when the workflow should run
 # this is a trigger
 on: 
