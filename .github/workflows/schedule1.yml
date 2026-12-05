@@ -1,0 +1,17 @@
+name: schedule_run
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+  
+
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    steps:
+      - name: print time
+        run: date
+      - name: print cpu usage
+        run : ps -aux | grep -i "cpu"
