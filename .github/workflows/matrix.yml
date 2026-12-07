@@ -1,0 +1,20 @@
+name: matrix strategy
+
+on:
+  push:
+  branches: [main]
+  paths: matrix.yml
+
+jobs:
+  matrix_workflow:
+    matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.1","3.10", "3.11", "3.12"]
+  runs-on: ${{ matrix.os }}
+  steps:
+    - name: installing python version ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+          python-version: ${{ matrix.python-version }}
+    - name: print python version
+      run: python --version
