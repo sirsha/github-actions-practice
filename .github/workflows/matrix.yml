@@ -3,7 +3,6 @@ name: matrix strategy
 on:
   push:
   branches: [main]
-  paths: matrix.yml
 
 jobs:
   matrix_workflow:
