@@ -1,11 +1,8 @@
-name: PR_Check
+name: Version check
 # On tells when the workflow should run
 # this is a trigger
 on: 
-  pull_request:
-  
-    branches:
-      - main
+  workflow_dispatch:
 # job tells what the workflow should do, there can be one or more than one jobs, hence we write jobs
 # jobs is an object so need indentation
 jobs:
