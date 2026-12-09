@@ -1,0 +1,28 @@
+name: PR_Check
+# On tells when the workflow should run
+# this is a trigger
+on: 
+  pull_request:
+  
+    branches:
+      - main
+# job tells what the workflow should do, there can be one or more than one jobs, hence we write jobs
+# jobs is an object so need indentation
+jobs:
+  #first job
+  pre-intalled_Check:
+    # creates an Ephermal container with ubuntu running
+    runs-on: ubuntu-latest
+    #That ephermal container will have steps to execute, hence name those steps and use run: run has the command.
+    steps:
+      - name: Check Software version
+        run: |
+          echo "Python Version:"
+          python --version
+
+          echo "Node.js Version:"
+          node --version
+
+          echo "Git Version:"
+          git --version
+           
