@@ -2,8 +2,9 @@
 name: matrix strategy
 
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
+  #push:
+   #branches: [main]
 
 jobs:
   matrix_workflow:

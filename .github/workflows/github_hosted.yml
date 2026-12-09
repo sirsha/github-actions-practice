@@ -1,7 +1,8 @@
 name: running 3 different OS
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [main]
 
 jobs:
   info:
