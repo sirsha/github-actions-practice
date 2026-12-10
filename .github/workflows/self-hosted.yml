@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
 jobs:
   info:
-    runs-on: [self-hosted,my-linux-runner]
+    runs-on: [self-hosted, my-linux-runner]
     steps:
       - name: Checking following information about self-hosted runner
         run: |
