@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
 jobs:
   info:
-    runs-on: Almighty
+    runs-on: [self-hosted, Almighty]
     steps:
       - name: Checking following information about self-hosted runner
         run: |
