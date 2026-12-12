@@ -1,7 +1,10 @@
 name: conditions yml
 on:
-  workflow_dispatch:
-  #push:
+  #workflow_dispatch:
+  push: 
+   branches:
+    - features
+
   #pull_request:
 jobs:
   check-conditions:
