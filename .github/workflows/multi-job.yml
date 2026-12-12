@@ -1,0 +1,32 @@
+name: Multi-job
+# On tells when the workflow should run
+# this is a trigger
+on: 
+  push:
+  
+    branches:
+      - main
+# job tells what the workflow should do, there can be one or more than one jobs, hence we write jobs
+# jobs is an object so need indentation
+jobs:
+  build:
+    # creates an Ephermal container with ubuntu running
+    runs-on: ubuntu-latest
+    #That ephermal container will have steps to execute, hence name those steps and use run: run has the command.
+    steps:
+      - name: Print the message
+        run: echo "Building the app"
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    #That ephermal container will have steps to execute, hence name those steps and use run: run has the command.
+    steps:
+      - name: Print the message
+        run: echo "Running tests"
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    #That ephermal container will have steps to execute, hence name those steps and use run: run has the command.
+    steps:
+      - name: Print the message
+        run: echo "Deploying
