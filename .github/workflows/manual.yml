@@ -1,0 +1,21 @@
+name: manual with environment variables
+on:
+#workflow_dispatch means it allows you to manually start the workflow.
+  workflow_dispatch:
+#it will ask for the input when workflow_dispatch is pressed.
+    inputs:
+      environment:
+        description: An environment passed from workflow
+        default: 'staging'
+        required: true
+        type: choice # this will give you the choices.
+        options:
+          - 'production'
+          - 'staging'
+
+jobs:
+  manual:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Running Environment
+        run: echo "The selected environment is:" ${{ inputs.environment }}
