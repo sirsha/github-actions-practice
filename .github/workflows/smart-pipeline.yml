@@ -30,7 +30,7 @@ jobs:
       
 # It installs your application's dependencies from package-lock.json.
       - name: Install Dependencies 
-        run: npm ci
+        run: npm install
       
       - name: Check JavaScript File
         run: node src/app.js
