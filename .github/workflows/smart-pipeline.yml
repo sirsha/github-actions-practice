@@ -1,0 +1,104 @@
+name: Smart Pipeline
+
+on:
+  push:
+
+env: 
+  ENVIRONMENT: staging
+
+jobs:
+  # Job 1 - Build
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build Application
+        run: echo "Building Application"
+
+  # Job 2 - lint
+  lint:
+    needs: build
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: action/checkout@v4
+
+      - name: setup Node.js
+        uses: actions/setup-node@v7
+        with:
+            node-version: 24
+      
+# It installs your application's dependencies from package-lock.json.
+      - name: Install Dependencies 
+        run: npm ci
+      
+      - name: Check JavaScript File
+        run: node src/app.js
+
+
+
+  # Job 3 -Test
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Run tests
+      run: echo "Testing the application"
+
+  #Job4 Generate Version
+  generate-version:
+    needs: [lint, test]
+    runs-on: ubuntu-latest
+
+#This line is used to pass a value from a step inside a job to another job in GitHub Actions.
+# This takes the value from the version step and makes it available outside the job.
+    outputs:
+      app_version: ${{ steps.version.outputs.app_version }}
+      # outputs: Defines values that the job makes available to other jobs
+      # app_version	Name of the job output.
+      # steps.version	Refers to the step whose ID is version.
+      # outputs.app_version	Gets the output named app_version from that step.
+      steps:
+        - name: Generate Application Version
+          id: version
+          run: |
+            echo "app_version=v1.0.0" >> $GITHUB_OUTPUT
+      # This tells GitHub Actions: "I want to create an output called app_version with the value v1.0.0."
+ 
+  # Job 5 - Deploy
+  deploy:
+    needs: generate-version
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy Application
+        run: |
+          echo "Deploying Version: ${{ needs.generate-version.outputs.app_version }}"
+          echo "Environment: $ENVIRONMENT"
+# - needs: generate-version means the deploy job waits for the generate-version job.
+# - needs.generate-version.outputs.app_version retrieves the output from that job.
+
+  # Job 6 - Summary
+  Summary:
+    needs: [generate-version, deploy]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: print Pipeline Summary
+        run: |
+          echo "===== PIPELINE SUMMARY ====="
+          echo "Repository Name: ${{ github.repository }}"
+          echo "Branch Name: ${{ github.ref_name }}"
+          echo "Triggered By: ${{ github.actor }}"
+          echo "Commit SHA: ${{ github.sha }}"
+          echo "Commit Message: ${{ github.event.commits[0].message }}"
+          echo "Runner OS: ${{ runner.os }}"
+          echo "Application Version: ${{ needs.generate-version.outputs.app_version }}"
+          echo "Deployment Environment: $ENVIRONMENT"
+
+          if [ "${{ github.ref_name }}" = "main" ]; then
+            echo "Production Deployment."
+          else
+            echo "Staging Deployment."
+          fi
