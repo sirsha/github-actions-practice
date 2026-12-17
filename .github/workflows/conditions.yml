@@ -3,14 +3,14 @@ on:
   #workflow_dispatch:
   push: 
    branches:
-    - feature
+    - main
 
   #pull_request:
 jobs:
   check-conditions:
     runs-on: ubuntu-latest
     steps:
-      - if: github.ref == 'refs/heads/main'
+      - if: github.ref == 'refs/heads/feature'
         id: step1
         name: Print on only main
         run: |
