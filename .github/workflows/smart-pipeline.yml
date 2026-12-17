@@ -4,7 +4,7 @@ on:
   push:
 
 env: 
-  ENVIRONMENT: stag
+  ENVIRONMENT: staging
 
 jobs:
   # Job 1 - Build
@@ -59,11 +59,11 @@ jobs:
       # app_version	Name of the job output.
       # steps.version	Refers to the step whose ID is version.
       # outputs.app_version	Gets the output named app_version from that step.
-      steps:
-        - name: Generate Application Version
-          id: version
-          run: |
-            echo "app_version=v1.0.0" >> $GITHUB_OUTPUT
+    steps:
+      - name: Generate Application Version
+        id: version
+        run: |
+          echo "app_version=v1.0.0" >> $GITHUB_OUTPUT
       # This tells GitHub Actions: "I want to create an output called app_version with the value v1.0.0."
  
   # Job 5 - Deploy
