@@ -10,7 +10,7 @@ jobs:
   check-conditions:
     runs-on: ubuntu-latest
     steps:
-      - if: github.ref == 'refs/heads/feature'
+      - if: github.ref == 'refs/heads/main'
         id: step1
         name: Print on only main
         run: |
