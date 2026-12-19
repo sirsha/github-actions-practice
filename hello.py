@@ -1,6 +1,6 @@
 print("Starting Python automation...")
 
-raise Exception("Something went wrong!")
+#raise Exception("Something went wrong!")
 
 name = "Sirsha"
 
