@@ -1,0 +1,22 @@
+name: Docker CI
+on:
+  push:
+     branches:
+      - main
+
+jobs:
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            simple-nginx-docker
+          sparse-checkout-cone-mode: false
+      - name: list all Files
+        run: la -la
+      - name: Build docker image
+        working-directory: ./simple-nginx-docker
+        run: docker build -t simple-nginx-docker:latest .
