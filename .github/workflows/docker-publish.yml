@@ -16,7 +16,7 @@ jobs:
             simple-nginx-docker
           sparse-checkout-cone-mode: false
       - name: list all Files
-        run: la -la
+        run: ls -la
       - name: Build docker image
         working-directory: ./simple-nginx-docker
         run: docker build -t simple-nginx-docker:latest .
