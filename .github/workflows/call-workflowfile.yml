@@ -15,8 +15,8 @@ jobs:
     
   print-version:
         runs-on: ubuntu-latest
-        needs: reusable
+        needs: build
         steps:
             - name: Print Build Version
               run: |
-                echo "Build Version: ${{ needs.reusable.outputs.build_version }}"
+                echo "Build Version: ${{ needs.build.outputs.build_version }}"
