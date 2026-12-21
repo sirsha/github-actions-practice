@@ -1,0 +1,33 @@
+name: Reusable Deploy
+on:
+  workflow_call:
+    inputs:
+      app_name:
+        description: 'name of your app'
+        type: string
+        required: true
+      env:
+        type: string
+        required: true
+        default: staging
+    secrets:
+      DOCKER_TOKEN:
+        required: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Prints building app for env
+        run: exho "Building ${{ input.app_name }} for ${{ input.env }}"
+      
+      - name: check docker token 
+        run: |
+          if [ -z ${{ secrets.docker_token }} ]; then
+            echo "Docker token is set: false"
+          else
+            echo "Docker token is set: true"
+          fi
