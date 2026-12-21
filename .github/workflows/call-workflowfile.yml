@@ -9,6 +9,6 @@ jobs:
     uses: ./.github/workflows/reusable-build.yml
     with:
       app_name: "My App"
-      environment: "Production"
+      env: "Production"
     secrets:
       docker_token: ${{ secrets.DOCKER_TOKEN }}
