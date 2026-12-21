@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
       
       - name: Prints building app for env
-        run: exho "Building ${{ inputs.app_name }} for ${{ inputs.env }}"
+        run: echo "Building ${{ inputs.app_name }} for ${{ inputs.env }}"
       
       - name: check docker token 
         run: |
