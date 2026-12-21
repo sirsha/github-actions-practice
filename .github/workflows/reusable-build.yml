@@ -15,7 +15,7 @@ on:
         required: true
 
 jobs:
-  deploy:
+  reusable:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
