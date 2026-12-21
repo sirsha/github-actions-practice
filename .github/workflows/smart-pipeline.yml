@@ -1,10 +1,10 @@
 name: Smart Pipeline
 
 on:
-  push:
+#   push:
 
-env: 
-  ENVIRONMENT: staging
+# env: 
+#   ENVIRONMENT: staging
 
 jobs:
   # Job 1 - Build
