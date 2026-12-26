@@ -18,7 +18,7 @@ jobs:
         uses: ./.github/actions/setup-and-greet
         with:
           name: 'Sirsha'
-          laguage: 'korean'
+          laguage: 'spanish'
 
       - name: check if greeted
         run: echo "${{ steps.check.outputs.greeted }}"
